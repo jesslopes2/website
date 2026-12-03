@@ -3,19 +3,19 @@
  * contatos, produtos, preços e links de pagamento.
  */
 window.SITE = {
-  name: "Malte & Lúpulo",
+  name: "Jéssica Lopes Cerveja",
 
   // Contatos (usados no topo, no rodapé e no formulário de agenda)
   contact: {
-    whatsapp: "5511999999999",          // DDI + DDD + número, só dígitos → https://wa.me/5511999999999
-    email: "contato@maltelupulo.com.br", // → mailto:
-    instagram: "maltelupulo"             // @usuario, sem o @
+    whatsapp: "",          // será adicionado em breve
+    email: "", // será adicionado em breve
+    instagram: ""             // será adicionado em breve
   },
 
   // Horários exibidos no formulário de agenda
   schedule: {
-    hoursText: "Atendimento: quinta a domingo, das 14h às 22h.",
-    slots: ["14:00", "15:30", "17:00", "18:30", "20:00"]
+    hoursText: "Atendimento: terça a sábado, das 14h às 20h. Porto, Portugal.",
+    slots: ["14:00", "15:30", "17:00", "18:30"]
   },
 
   /*
@@ -29,48 +29,48 @@ window.SITE = {
    * Para integrar uma API de pagamento (checkout dinâmico, carrinho etc.),
    * implemente a função `window.SITE.onCheckout(product)` — veja js/main.js.
    */
-  currency: "BRL",
-  locale: "pt-BR",
+  currency: "EUR",
+  locale: "pt-PT",
 
   products: [
     {
-      id: "weiss-dourada",
-      name: "Weiss Dourada",
-      style: "Trigo · Weizen",
-      description: "Leve, cremosa e frutada, com notas de banana e cravo. Perfeita para dias quentes.",
-      abv: "5,0%", ibu: 14, volume: "500 ml",
-      price: 24.9,
-      color: ["#f7cf5a", "#d9942a"],
-      checkoutUrl: ""
-    },
-    {
-      id: "pale-ale-campo",
-      name: "Pale Ale do Campo",
-      style: "American Pale Ale",
-      description: "Equilíbrio entre malte de cevada e lúpulo cítrico. Aroma de laranja e flores do campo.",
-      abv: "5,5%", ibu: 32, volume: "500 ml",
-      price: 27.9,
+      id: "kit-sensorial-pale-ale",
+      name: "Kit Sensorial — Pale Ale",
+      style: "Harmonização · Educativo",
+      description: "3 cervejas com perfil sensorial progressivo + 1 harmonização. Folhetim de análise sensorial e guia de degustação inclusos.",
+      abv: "5–6%", ibu: "14–32", volume: "Kit",
+      price: 15,
       color: ["#f2a431", "#b8610f"],
       checkoutUrl: ""
     },
     {
-      id: "ipa-lupulada",
-      name: "IPA Lupulada",
-      style: "India Pale Ale",
-      description: "Lúpulo em abundância: resinosa, tropical e com amargor marcante que desce macio.",
-      abv: "6,8%", ibu: 60, volume: "500 ml",
-      price: 31.9,
+      id: "kit-sensorial-ipa",
+      name: "Kit Sensorial — IPA",
+      style: "Harmonização · Educativo",
+      description: "3 cervejas com progressão de amargor e aromas cítricos. Folhetim sensorial e sugestões de harmonização.",
+      abv: "5–7%", ibu: "32–60", volume: "Kit",
+      price: 15,
       color: ["#e48a1f", "#9a4a0a"],
       checkoutUrl: ""
     },
     {
-      id: "stout-do-celeiro",
-      name: "Stout do Celeiro",
-      style: "Oatmeal Stout",
-      description: "Escura e aveludada, com cevada torrada, café e chocolate amargo. Para saborear devagar.",
-      abv: "6,2%", ibu: 28, volume: "500 ml",
-      price: 29.9,
+      id: "kit-sensorial-stout",
+      name: "Kit Sensorial — Stout",
+      style: "Harmonização · Educativo",
+      description: "3 cervejas escuras com notas de café, chocolate e torrado. Harmonização com queijos e chocolates.",
+      abv: "5–7%", ibu: "14–28", volume: "Kit",
+      price: 15,
       color: ["#4a2a18", "#1c0e07"],
+      checkoutUrl: ""
+    },
+    {
+      id: "visita-guiada",
+      name: "Visita Guiada + Degustação",
+      style: "Experiência · Presencial",
+      description: "Visita a cervejaria parceira com 3 degustações comentadas e 1 harmonização gourmet. Até 10 pessoas.",
+      abv: "—", ibu: "—", volume: "Presencial",
+      price: 15,
+      color: ["#d98e04", "#8a5a0a"],
       checkoutUrl: ""
     }
   ],
