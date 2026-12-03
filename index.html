@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jéssica Lopes Cerveja — Harmonização &amp; Degustação</title>
-  <meta name="description" content="Especialista em análise sensorial de cerveja. Kits de degustação, visitas guiadas e harmonizações em Porto.">
+  <meta name="description" content="Especialista em análise sensorial de cerveja. Experiências guiadas, kits de degustação e harmonizações em Porto.">
   <meta name="theme-color" content="#2a1c11">
   <meta property="og:title" content="Jéssica Lopes Cerveja — Harmonização &amp; Degustação">
   <meta property="og:description" content="3 degustações + 1 harmonização. Análise sensorial, kits educativos e experiências em Porto.">
@@ -84,24 +84,26 @@
 <!-- Contato — faixa superior -->
 <div class="topbar">
   <div class="wrap topbar__inner">
-    <span class="topbar__msg">Análise sensorial · Harmonização · Educação</span>
+    <span class="topbar__msg" data-i18n="topbar"></span>
     <ul class="contacts" data-contacts></ul>
   </div>
 </div>
 
 <header class="header" id="top">
   <div class="wrap header__inner">
-    <a href="#top" class="brand" aria-label="Jéssica Lopes Cerveja — início">
+    <a href="#top" class="brand" data-i18n-aria="brand.aria">
       <svg class="brand__icon" aria-hidden="true"><use href="#hop"/></svg>
-      <span class="brand__name" data-brand>Malte &amp; Lúpulo</span>
+      <span class="brand__name" data-brand></span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#sobre">Sobre nós</a>
-      <a href="#produtos">Experiências</a>
-      <a href="#agende" class="nav__cta">Agende</a>
+      <a href="#sobre" data-i18n="nav.about"></a>
+      <a href="#experiencias" data-i18n="nav.experiences"></a>
+      <a href="#kits" data-i18n="nav.kits"></a>
+      <button class="lang" id="lang-toggle" type="button" data-i18n="lang.button" data-i18n-aria="lang.switch"></button>
+      <a href="#agende" class="nav__cta" data-i18n="nav.book"></a>
     </nav>
   </div>
 </header>
@@ -114,12 +116,12 @@
     <svg class="deco deco--barley-r" aria-hidden="true"><use href="#barley"/></svg>
     <div class="wrap hero__inner">
       <div class="hero__text">
-        <p class="eyebrow">Análise Sensorial · Harmonização</p>
-        <h1>Aprenda a saborear<br><em>cerveja como um profissional.</em></h1>
-        <p class="lead">Perfis sensoriais únicos, harmonizações gourmet e experiências guiadas. Descubra aromas, sabores e histórias por trás de cada cerveja.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 data-i18n="hero.h1"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
         <div class="hero__actions">
-          <a href="#produtos" class="btn btn--primary">Ver nossas experiências</a>
-          <a href="#agende" class="btn btn--ghost">Agendar agora</a>
+          <a href="#experiencias" class="btn btn--primary" data-i18n="hero.cta1"></a>
+          <a href="#agende" class="btn btn--ghost" data-i18n="hero.cta2"></a>
         </div>
       </div>
       <div class="hero__art" aria-hidden="true">
@@ -162,106 +164,118 @@
   <section class="section section--paper" id="sobre">
     <div class="wrap">
       <header class="section__head reveal">
-        <p class="eyebrow">Nossa história</p>
-        <h2>Sobre nós</h2>
+        <p class="eyebrow" data-i18n="about.eyebrow"></p>
+        <h2 data-i18n="about.h2"></h2>
         <div class="rule" aria-hidden="true"><span></span><svg><use href="#hop"/></svg><span></span></div>
       </header>
 
       <div class="about">
         <div class="about__text reveal">
-          <p class="dropcap">Engenheira Química com Mestrado em Ciências Gastronômicas, tenho mais de uma década trabalhando com análise sensorial e harmonização de bebidas. Passei por grandes cervejarias como Ambev e Super Bock, onde liderei projetos de análise sensorial, sempre buscando entender o que torna uma cerveja única.</p>
-          <p>Hoje minha paixão é compartilhar essa expertise com quem realmente quer compreender cerveja. Cada experiência é desenhada para treinar seus sentidos: de forma prática e sensorial, aprenderá a identificar aromas, sabores, texturas e a harmonizar cervejas com alimentos.</p>
-          <p>Acredito que a degustação é uma arte e uma ciência. Vamos explorar juntos?</p>
+          <p class="dropcap" data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
         </div>
 
         <ul class="pillars">
           <li class="pillar reveal">
             <svg class="pillar__icon" aria-hidden="true"><use href="#barley"/></svg>
-            <h3>Análise Sensorial</h3>
-            <p>Treinamento para identificar aromas, sabores e características texturais em cervejas diferentes.</p>
+            <h3 data-i18n="pillar.sensory.title"></h3>
+            <p data-i18n="pillar.sensory.text"></p>
           </li>
           <li class="pillar reveal">
             <svg class="pillar__icon" aria-hidden="true"><use href="#wheat"/></svg>
-            <h3>Harmonização</h3>
-            <p>Pairing perfeito entre cervejas, alimentos e experiências. Descubra combinações surpreendentes.</p>
+            <h3 data-i18n="pillar.pairing.title"></h3>
+            <p data-i18n="pillar.pairing.text"></p>
           </li>
           <li class="pillar reveal">
             <svg class="pillar__icon pillar__icon--hop" aria-hidden="true"><use href="#hop"/></svg>
-            <h3>Educação</h3>
-            <p>Aprenda a história, o processo e a ciência por trás de cada cerveja que prova.</p>
+            <h3 data-i18n="pillar.education.title"></h3>
+            <p data-i18n="pillar.education.text"></p>
           </li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- PRODUTOS -->
-  <section class="section section--wood" id="produtos">
+  <!-- EXPERIÊNCIAS (carro-chefe) -->
+  <section class="section section--wood" id="experiencias">
     <div class="wrap">
       <header class="section__head reveal">
-        <p class="eyebrow">3 degustações + 1 harmonização</p>
-        <h2>Experiências</h2>
-        <div class="rule" aria-hidden="true"><span></span><svg><use href="#wheat"/></svg><span></span></div>
-        <p class="section__sub">Kits educativos com folhetim sensorial e guias de degustação. Ou venha presencialmente para uma experiência guiada.</p>
+        <p class="eyebrow" data-i18n="exp.eyebrow"></p>
+        <h2 data-i18n="exp.h2"></h2>
+        <div class="rule" aria-hidden="true"><span></span><svg><use href="#barley"/></svg><span></span></div>
+        <p class="section__sub" data-i18n="exp.sub"></p>
       </header>
-      <div class="products" id="products" aria-live="polite"></div>
+      <div class="products products--feature" id="experiences" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- KITS (produtos vendidos e entregues) -->
+  <section class="section section--paper" id="kits">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow" data-i18n="kits.eyebrow"></p>
+        <h2 data-i18n="kits.h2"></h2>
+        <div class="rule" aria-hidden="true"><span></span><svg><use href="#wheat"/></svg><span></span></div>
+        <p class="section__sub" data-i18n="kits.sub"></p>
+      </header>
+      <div class="products" id="kits-list" aria-live="polite"></div>
     </div>
   </section>
 
   <!-- AGENDE -->
-  <section class="section section--paper" id="agende">
+  <section class="section section--wood" id="agende">
     <div class="wrap schedule">
       <div class="schedule__info reveal">
-        <p class="eyebrow">Venha nos visitar</p>
-        <h2>Agende</h2>
+        <p class="eyebrow" data-i18n="sched.eyebrow"></p>
+        <h2 data-i18n="sched.h2"></h2>
         <div class="rule rule--left" aria-hidden="true"><span></span><svg><use href="#barley"/></svg><span></span></div>
-        <p>Reserve um kit de degustação com análise sensorial, ou uma experiência presencial em cervejaria parceira. Escolha o dia e confirmamos por WhatsApp.</p>
+        <p data-i18n="sched.p"></p>
         <ul class="checklist">
-          <li>3 cervejas com análise sensorial progressiva</li>
-          <li>1 harmonização com alimentos selecionados</li>
-          <li>Folhetim e guia de degustação inclusos</li>
+          <li data-i18n="sched.li1"></li>
+          <li data-i18n="sched.li2"></li>
+          <li data-i18n="sched.li3"></li>
         </ul>
         <p class="small" data-hours></p>
       </div>
 
       <form class="card form reveal" id="schedule-form" novalidate>
         <div class="field">
-          <label for="f-name">Seu nome</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Como podemos te chamar?">
+          <label for="f-name" data-i18n="form.name"></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required data-i18n-placeholder="form.name.ph">
         </div>
         <div class="field">
-          <label for="f-type">O que deseja agendar?</label>
+          <label for="f-type" data-i18n="form.type"></label>
           <select id="f-type" name="type" required>
-            <option>Kit de degustação</option>
-            <option>Visita guiada em cervejaria</option>
-            <option>Grupo / evento privado</option>
+            <option value="exp" data-i18n="form.type.exp"></option>
+            <option value="group" data-i18n="form.type.group"></option>
           </select>
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="f-date">Data</label>
+            <label for="f-date" data-i18n="form.date"></label>
             <input id="f-date" name="date" type="date" required>
           </div>
           <div class="field">
-            <label for="f-time">Horário</label>
+            <label for="f-time" data-i18n="form.time"></label>
             <select id="f-time" name="time" required></select>
           </div>
         </div>
         <div class="field">
-          <label for="f-people">Nº de pessoas</label>
+          <label for="f-people" data-i18n="form.people"></label>
           <input id="f-people" name="people" type="number" min="1" max="60" value="2" required>
         </div>
         <div class="field">
-          <label for="f-notes">Observações <span class="opt">(opcional)</span></label>
-          <textarea id="f-notes" name="notes" rows="3" placeholder="Alguma preferência ou restrição?"></textarea>
+          <label for="f-notes"><span data-i18n="form.notes"></span> <span class="opt" data-i18n="form.optional"></span></label>
+          <textarea id="f-notes" name="notes" rows="3" data-i18n-placeholder="form.notes.ph"></textarea>
         </div>
         <p class="form__error" id="form-error" role="alert" hidden></p>
         <div class="form__actions">
           <button type="submit" class="btn btn--primary">
-            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Agendar pelo WhatsApp
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> <span data-i18n="form.wa"></span>
           </button>
           <button type="button" class="btn btn--ghost btn--dark" id="schedule-mail">
-            <svg aria-hidden="true"><use href="#i-mail"/></svg> Enviar por e-mail
+            <svg aria-hidden="true"><use href="#i-mail"/></svg> <span data-i18n="form.mail"></span>
           </button>
         </div>
       </form>
@@ -276,25 +290,27 @@
     <div class="footer__brand">
       <svg class="brand__icon" aria-hidden="true"><use href="#hop"/></svg>
       <div>
-        <strong data-brand>Jéssica Lopes Cerveja</strong>
-        <p>Especialista em análise sensorial e harmonização de cervejas.</p>
+        <strong data-brand></strong>
+        <p data-i18n="footer.tagline"></p>
       </div>
     </div>
     <div class="footer__contact">
-      <h3>Fale com a gente</h3>
+      <h3 data-i18n="footer.contact"></h3>
       <ul class="contacts contacts--stack" data-contacts data-labels></ul>
     </div>
     <nav class="footer__nav" aria-label="Rodapé">
-      <a href="#sobre">Sobre nós</a>
-      <a href="#produtos">Experiências</a>
-      <a href="#agende">Agende</a>
-      <a href="#top">Voltar ao topo ↑</a>
+      <a href="#sobre" data-i18n="nav.about"></a>
+      <a href="#experiencias" data-i18n="nav.experiences"></a>
+      <a href="#kits" data-i18n="nav.kits"></a>
+      <a href="#agende" data-i18n="nav.book"></a>
+      <a href="#top" data-i18n="footer.top"></a>
     </nav>
   </div>
-  <p class="footer__legal wrap">© <span id="year"></span> <span data-brand>Jéssica Lopes Cerveja</span>. Aprecie com moderação. Venda proibida para menores de 18 anos.</p>
+  <p class="footer__legal wrap">© <span id="year"></span> <span data-brand></span>. <span data-i18n="footer.legal"></span></p>
 </footer>
 
 <script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

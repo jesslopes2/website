@@ -109,6 +109,13 @@ p { margin: 0 0 1em; }
 .nav__cta { background: var(--amber); color: var(--wood-900); padding: .4rem 1.1rem !important; border-radius: 999px; font-weight: 700; }
 .nav__cta:hover { background: #ec9f12; }
 
+.lang {
+  background: none; border: 2px solid rgba(243, 230, 200, .5); color: var(--paper);
+  font: 600 .9rem/1 var(--f-body); padding: .4rem .8rem; border-radius: 999px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang:hover { background: var(--paper); color: var(--wood-800); }
+
 .nav-toggle { display: none; background: none; border: 0; padding: .6rem; cursor: pointer; }
 .nav-toggle span { display: block; width: 26px; height: 3px; background: var(--paper); margin: 5px 0; border-radius: 2px; transition: transform .25s, opacity .2s; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -218,6 +225,17 @@ p { margin: 0 0 1em; }
 .product__buy { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .price { font-family: var(--f-display); font-size: 1.5rem; color: var(--amber-600); }
 
+/* Experiências: card largo, em destaque */
+.products--feature { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.product--wide { flex-direction: row; }
+.product--wide .product__art {
+  flex: 0 0 38%; padding: 1.5rem; border-bottom: 0; border-right: 2px dashed rgba(42, 28, 17, .3);
+}
+.exp-art { height: 190px; width: auto; color: var(--hop); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .25)); transition: transform .3s; }
+.product--wide:hover .exp-art { transform: rotate(-4deg) scale(1.05); }
+.product--wide h3 { font-size: 2.1rem; }
+.product--wide .product__body { padding: 1.6rem 1.8rem; }
+
 /* ============ Schedule ============ */
 .schedule { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .checklist { list-style: none; padding: 0; margin: 1.4rem 0; }
@@ -229,7 +247,7 @@ p { margin: 0 0 1em; }
 .small { font-size: .92rem; opacity: .8; font-style: italic; }
 
 .card {
-  background: #fbf3dc; border: 2px solid var(--wood-800); border-radius: var(--radius);
+  color: var(--ink); background: #fbf3dc; border: 2px solid var(--wood-800); border-radius: var(--radius);
   padding: clamp(1.3rem, 3vw, 2rem); box-shadow: 8px 8px 0 var(--wood-800);
 }
 .field { margin-bottom: 1.1rem; }
@@ -288,6 +306,7 @@ p { margin: 0 0 1em; }
   .nav a { padding: 1rem 1.25rem; border-top: 1px solid rgba(243, 230, 200, .12); }
   .nav a::after { display: none; }
   .nav__cta { margin: .8rem 1.25rem 1.1rem; text-align: center; }
+  .lang { margin: .8rem 1.25rem 0; align-self: flex-start; }
 
   /* Faixa superior: só ícones no celular */
   .topbar__msg { display: none; }
@@ -303,6 +322,8 @@ p { margin: 0 0 1em; }
   .hero__actions .btn { flex: 1 1 100%; }
   .brand__name { font-size: 1.1rem; }
   .hop--a, .hop--b { display: none; }
+  .product--wide { flex-direction: column; }
+  .product--wide .product__art { flex: none; border-right: 0; border-bottom: 2px dashed rgba(42, 28, 17, .3); }
 }
 
 @media (prefers-reduced-motion: reduce) {

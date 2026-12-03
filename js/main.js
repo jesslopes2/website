@@ -1,35 +1,54 @@
 (() => {
   const S = window.SITE;
+  const TXT = window.I18N;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  let lang = localStorage.getItem("lang") || "pt";
+  const expIds = new Set(S.experiences.map((x) => x.id));
+  const byId = Object.fromEntries([...S.experiences, ...S.products].map((x) => [x.id, x]));
+
+  // ---------- Idioma ----------
+  const t = (key, vars = {}) => {
+    let s = TXT[lang][key] ?? TXT.pt[key] ?? key;
+    Object.entries(vars).forEach(([k, v]) => (s = s.replaceAll(`{${k}}`, v)));
+    return s;
+  };
+  const loc = (item, field) => item[lang]?.[field] ?? item[field];
+  const money = (n) =>
+    new Intl.NumberFormat(lang === "pt" ? "pt-PT" : "en-GB", { style: "currency", currency: S.currency }).format(n);
+
+  // ---------- Links de contato ----------
   const wa = (text) =>
     `https://wa.me/${S.contact.whatsapp}` + (text ? `?text=${encodeURIComponent(text)}` : "");
   const mail = (subject, body) =>
     `mailto:${S.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const brl = new Intl.NumberFormat(S.locale, { style: "currency", currency: S.currency });
+  // Abre WhatsApp se configurado; senão, e-mail
+  const send = (text, subject) => {
+    if (S.contact.whatsapp) return window.open(wa(text), "_blank", "noopener");
+    window.location.href = mail(subject, text);
+  };
 
-  // ---------- Marca ----------
-  $$("[data-brand]").forEach((el) => (el.textContent = S.name));
-  $("#year").textContent = new Date().getFullYear();
+  const contactList = () =>
+    [
+      S.contact.whatsapp && { icon: "i-whatsapp", label: t("contact.whatsapp"), href: wa(t("contact.hello")), text: t("contact.whatsapp") },
+      S.contact.email && { icon: "i-mail", label: t("contact.email"), href: `mailto:${S.contact.email}`, text: S.contact.email },
+      S.contact.instagram && { icon: "i-instagram", label: "Instagram", href: `https://instagram.com/${S.contact.instagram}`, text: `@${S.contact.instagram}` }
+    ].filter(Boolean);
 
-  // ---------- Contatos (topo e rodapé) ----------
-  const contactItems = [
-    { icon: "i-whatsapp", label: "WhatsApp", href: wa("Olá! Vim pelo site e gostaria de saber mais."), text: "WhatsApp" },
-    { icon: "i-mail", label: "E-mail", href: `mailto:${S.contact.email}`, text: S.contact.email },
-    { icon: "i-instagram", label: "Instagram", href: `https://instagram.com/${S.contact.instagram}`, text: `@${S.contact.instagram}` }
-  ];
-  $$("[data-contacts]").forEach((ul) => {
-    const withText = ul.hasAttribute("data-labels");
-    ul.innerHTML = contactItems
-      .map(
-        (c) => `<li><a href="${c.href}" target="${c.href.startsWith("mailto") ? "_self" : "_blank"}" rel="noopener" aria-label="${c.label}">
+  const renderContacts = () => {
+    $$("[data-contacts]").forEach((ul) => {
+      const withText = ul.hasAttribute("data-labels");
+      ul.innerHTML = contactList()
+        .map(
+          (c) => `<li><a href="${c.href}" target="${c.href.startsWith("mailto") ? "_self" : "_blank"}" rel="noopener" aria-label="${c.label}">
           <svg aria-hidden="true"><use href="#${c.icon}"/></svg><span class="${withText ? "" : "sr-only-sm"}">${withText ? c.text : c.label}</span></a></li>`
-      )
-      .join("");
-  });
+        )
+        .join("");
+    });
+  };
 
-  // ---------- Produtos ----------
+  // ---------- Cards (experiências e kits) ----------
   const bottle = ([c1, c2], id) => `
     <svg viewBox="0 0 120 220" class="bottle" aria-hidden="true">
       <defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
@@ -43,69 +62,70 @@
       <path d="M38 100 v70" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round" transform="translate(-4 0)"/>
     </svg>`;
 
-  const productsEl = $("#products");
-  productsEl.innerHTML = S.products
-    .map(
-      (p) => `
-      <article class="product reveal">
-        <div class="product__art">${bottle(p.color, p.id)}</div>
-        <div class="product__body">
-          <p class="product__style">${p.style}</p>
-          <h3>${p.name}</h3>
-          <p class="product__desc">${p.description}</p>
-          <ul class="specs"><li><b>${p.abv}</b> ABV</li><li><b>${p.ibu}</b> IBU</li><li><b>${p.volume}</b></li></ul>
-          <div class="product__buy">
-            <span class="price">${brl.format(p.price)}</span>
-            <button class="btn btn--primary btn--sm" data-buy="${p.id}">Comprar</button>
-          </div>
+  const card = (p, exp) => `
+    <article class="product${exp ? " product--wide" : ""}">
+      <div class="product__art">${exp ? `<svg class="exp-art" viewBox="0 0 60 200" aria-hidden="true"><use href="#barley"/></svg>` : bottle(p.color, p.id)}</div>
+      <div class="product__body">
+        <p class="product__style">${loc(p, "style")}</p>
+        <h3>${loc(p, "name")}</h3>
+        <p class="product__desc">${loc(p, "description")}</p>
+        <ul class="specs">${loc(p, "specs").map((s) => `<li>${s}</li>`).join("")}</ul>
+        <div class="product__buy">
+          <span class="price">${money(p.price)}</span>
+          <button class="btn btn--primary btn--sm" data-buy="${p.id}">${t(exp ? "book" : "buy")}</button>
         </div>
-      </article>`
-    )
-    .join("");
+      </div>
+    </article>`;
 
-  // Checkout: gancho de API → link de pagamento → WhatsApp
-  productsEl.addEventListener("click", async (e) => {
+  // Checkout: gancho de API → link de pagamento → WhatsApp/e-mail
+  const onBuy = async (e) => {
     const btn = e.target.closest("[data-buy]");
     if (!btn) return;
-    const product = S.products.find((p) => p.id === btn.dataset.buy);
+    const item = byId[btn.dataset.buy];
 
     if (typeof S.onCheckout === "function") {
       btn.disabled = true;
       try {
-        if (await S.onCheckout(product)) return;
+        if (await S.onCheckout(item)) return;
       } catch (err) {
         console.error("Falha no checkout:", err);
       } finally {
         btn.disabled = false;
       }
     }
-    if (product.checkoutUrl) {
-      window.open(product.checkoutUrl, "_blank", "noopener");
-    } else {
-      window.open(wa(`Olá! Quero comprar: ${product.name} (${brl.format(product.price)}).`), "_blank", "noopener");
-    }
-  });
+    if (item.checkoutUrl) return window.open(item.checkoutUrl, "_blank", "noopener");
+
+    const name = loc(item, "name");
+    const text = expIds.has(item.id)
+      ? t("msg.book", { name })
+      : t("msg.buy", { name, price: money(item.price) });
+    send(text, name);
+  };
+  $("#experiences").addEventListener("click", onBuy);
+  $("#kits-list").addEventListener("click", onBuy);
 
   // ---------- Agenda ----------
   const form = $("#schedule-form");
   const err = $("#form-error");
-  $("#f-time").innerHTML = S.schedule.slots.map((t) => `<option>${t}</option>`).join("");
-  $("[data-hours]").textContent = S.schedule.hoursText;
+  $("#f-time").innerHTML = S.schedule.slots.map((h) => `<option>${h}</option>`).join("");
 
   const today = new Date();
-  const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  $("#f-date").min = iso;
+  $("#f-date").min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
   const buildMessage = () => {
     const d = Object.fromEntries(new FormData(form));
+    const type = form.elements.type.selectedOptions[0].text.trim();
     const [y, m, day] = d.date.split("-");
-    return {
-      subject: `Agendamento: ${d.type} em ${day}/${m}/${y}`,
-      text:
-        `Olá! Gostaria de agendar:\n` +
-        `• Tipo: ${d.type}\n• Data: ${day}/${m}/${y} às ${d.time}\n• Pessoas: ${d.people}\n• Nome: ${d.name}` +
-        (d.notes ? `\n• Obs.: ${d.notes}` : "")
-    };
+    const date = `${day}/${m}/${y}`;
+    const lines = [
+      t("msg.schedule"),
+      `• ${t("msg.type")}: ${type}`,
+      `• ${t("msg.date")}: ${date} · ${d.time}`,
+      `• ${t("msg.people")}: ${d.people}`,
+      `• ${t("msg.name")}: ${d.name}`
+    ];
+    if (d.notes) lines.push(`• ${t("msg.notes")}: ${d.notes}`);
+    return { subject: t("msg.subject", { type, date }), text: lines.join("\n") };
   };
 
   const valid = () => {
@@ -113,7 +133,7 @@
       err.hidden = true;
       return true;
     }
-    err.textContent = "Preencha nome, data, horário e número de pessoas para continuar.";
+    err.textContent = t("form.error");
     err.hidden = false;
     form.reportValidity();
     return false;
@@ -122,7 +142,8 @@
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!valid()) return;
-    window.open(wa(buildMessage().text), "_blank", "noopener");
+    const m = buildMessage();
+    send(m.text, m.subject);
   });
   $("#schedule-mail").addEventListener("click", () => {
     if (!valid()) return;
@@ -136,13 +157,39 @@
   const setNav = (open) => {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    toggle.setAttribute("aria-label", open ? t("menu.close") : t("menu.open"));
   };
   toggle.addEventListener("click", () => setNav(!nav.classList.contains("is-open")));
   nav.addEventListener("click", (e) => e.target.closest("a") && setNav(false));
 
+  // ---------- Troca de idioma ----------
+  const render = () => {
+    document.documentElement.lang = lang === "pt" ? "pt-PT" : "en";
+    document.title = t("title");
+    $('meta[name="description"]').content = t("metaDescription");
+
+    $$("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
+    $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+    $$("[data-i18n-placeholder]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder)));
+    $$("[data-brand]").forEach((el) => (el.textContent = S.name));
+    $("[data-hours]").textContent = S.schedule.hours[lang];
+
+    $("#experiences").innerHTML = S.experiences.map((p) => card(p, true)).join("");
+    $("#kits-list").innerHTML = S.products.map((p) => card(p, false)).join("");
+    renderContacts();
+    setNav(nav.classList.contains("is-open"));
+  };
+
+  $("#lang-toggle").addEventListener("click", () => {
+    lang = lang === "pt" ? "en" : "pt";
+    localStorage.setItem("lang", lang);
+    render();
+  });
+
+  $("#year").textContent = new Date().getFullYear();
+  render();
+
   // ---------- Animação ao rolar ----------
-  const reveals = $$(".reveal");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const io = new IntersectionObserver(
       (entries) =>
@@ -154,7 +201,7 @@
         }),
       { threshold: 0.12 }
     );
-    reveals.forEach((el) => {
+    $$(".reveal").forEach((el) => {
       el.classList.add("will-reveal");
       io.observe(el);
     });
