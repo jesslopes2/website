@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malte &amp; Lúpulo — Cerveja artesanal</title>
+  <meta name="description" content="Cerveja artesanal feita com cevada, trigo e lúpulo selecionados. Conheça nossos rótulos, agende uma degustação ou visita.">
+  <meta name="theme-color" content="#2a1c11">
+  <meta property="og:title" content="Malte & Lúpulo — Cerveja artesanal">
+  <meta property="og:description" content="Cevada, trigo e lúpulo. Feita devagar, servida com orgulho.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,600;1,400&family=Bitter:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Sprite de ícones e ilustrações reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/>
+      <path transform="translate(6.2 6.2) scale(.52)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>
+    </symbol>
+
+    <!-- Espiga de trigo -->
+    <symbol id="wheat" viewBox="0 0 60 200">
+      <g fill="currentColor">
+        <path d="M30 200 C29 150 31 100 30 40" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <ellipse cx="30" cy="16" rx="5" ry="13"/>
+        <g id="wheat-pair-a"><ellipse cx="20" cy="38" rx="5" ry="12" transform="rotate(-28 20 38)"/><ellipse cx="40" cy="38" rx="5" ry="12" transform="rotate(28 40 38)"/></g>
+        <ellipse cx="20" cy="62" rx="5" ry="12" transform="rotate(-28 20 62)"/><ellipse cx="40" cy="62" rx="5" ry="12" transform="rotate(28 40 62)"/>
+        <ellipse cx="20" cy="86" rx="5" ry="12" transform="rotate(-28 20 86)"/><ellipse cx="40" cy="86" rx="5" ry="12" transform="rotate(28 40 86)"/>
+        <ellipse cx="21" cy="110" rx="5" ry="11" transform="rotate(-28 21 110)"/><ellipse cx="39" cy="110" rx="5" ry="11" transform="rotate(28 39 110)"/>
+        <path d="M30 150 C18 140 10 130 6 118 C20 120 28 132 30 150z"/>
+        <path d="M30 168 C42 158 50 148 54 136 C40 138 32 150 30 168z"/>
+      </g>
+    </symbol>
+
+    <!-- Espiga de cevada (com aristas) -->
+    <symbol id="barley" viewBox="0 0 60 200">
+      <g fill="currentColor" stroke="currentColor">
+        <path d="M30 200 C29 150 31 100 30 50" stroke-width="2.5" fill="none"/>
+        <g stroke-width="1.2" fill="none">
+          <path d="M30 14 L29 0"/><path d="M28 30 L12 6"/><path d="M32 30 L48 6"/>
+          <path d="M27 50 L8 26"/><path d="M33 50 L52 26"/>
+          <path d="M27 70 L6 48"/><path d="M33 70 L54 48"/>
+          <path d="M27 90 L6 68"/><path d="M33 90 L54 68"/>
+        </g>
+        <g stroke="none">
+          <ellipse cx="30" cy="22" rx="4" ry="9"/>
+          <ellipse cx="25" cy="42" rx="4" ry="9" transform="rotate(-12 25 42)"/><ellipse cx="35" cy="42" rx="4" ry="9" transform="rotate(12 35 42)"/>
+          <ellipse cx="25" cy="62" rx="4" ry="9" transform="rotate(-12 25 62)"/><ellipse cx="35" cy="62" rx="4" ry="9" transform="rotate(12 35 62)"/>
+          <ellipse cx="25" cy="82" rx="4" ry="9" transform="rotate(-12 25 82)"/><ellipse cx="35" cy="82" rx="4" ry="9" transform="rotate(12 35 82)"/>
+          <path d="M30 150 C16 144 8 134 4 120 C20 122 28 134 30 150z"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- Cone de lúpulo -->
+    <symbol id="hop" viewBox="0 0 60 90">
+      <g fill="currentColor">
+        <path d="M30 0 C30 6 31 10 30 16" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <path d="M30 10 C42 0 54 4 56 12 C48 18 36 16 30 10z"/>
+        <path d="M30 18 C14 18 6 34 10 54 C14 74 26 88 30 90 C34 88 46 74 50 54 C54 34 46 18 30 18z"/>
+      </g>
+      <g fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.5" stroke-linecap="round">
+        <path d="M14 36 Q30 46 46 36"/><path d="M11 50 Q30 62 49 50"/><path d="M14 64 Q30 76 46 64"/><path d="M20 77 Q30 84 40 77"/>
+        <path d="M30 22 V86"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Contato — faixa superior -->
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <span class="topbar__msg">Cerveja artesanal · Feita devagar</span>
+    <ul class="contacts" data-contacts></ul>
+  </div>
+</div>
+
+<header class="header" id="top">
+  <div class="wrap header__inner">
+    <a href="#top" class="brand" aria-label="Malte &amp; Lúpulo — início">
+      <svg class="brand__icon" aria-hidden="true"><use href="#hop"/></svg>
+      <span class="brand__name" data-brand>Malte &amp; Lúpulo</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#sobre">Sobre nós</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#agende" class="nav__cta">Agende</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__grain" aria-hidden="true"></div>
+    <svg class="deco deco--wheat-l" aria-hidden="true"><use href="#wheat"/></svg>
+    <svg class="deco deco--barley-r" aria-hidden="true"><use href="#barley"/></svg>
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">Cevada · Trigo · Lúpulo</p>
+        <h1>Cerveja de verdade,<br><em>feita com calma.</em></h1>
+        <p class="lead">Grãos selecionados, lúpulo fresco e muita paciência. Do tonel ao seu copo, sem pressa e sem atalhos.</p>
+        <div class="hero__actions">
+          <a href="#produtos" class="btn btn--primary">Ver nossos rótulos</a>
+          <a href="#agende" class="btn btn--ghost">Agendar visita</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="0 0 320 340" class="mug">
+          <defs>
+            <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6b82a"/><stop offset="1" stop-color="#b5600a"/>
+            </linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/>
+              <stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/>
+            </linearGradient>
+          </defs>
+          <!-- alça -->
+          <path d="M232 110 H280 Q304 110 304 138 V212 Q304 240 280 240 H232" fill="none" stroke="#e9d8b0" stroke-opacity=".55" stroke-width="16" stroke-linecap="round"/>
+          <!-- corpo -->
+          <path d="M60 80 H240 L228 300 Q227 320 207 320 H93 Q73 320 72 300 Z" fill="url(#beer)"/>
+          <!-- bolhas -->
+          <g fill="#fff" fill-opacity=".45">
+            <circle cx="110" cy="280" r="4"/><circle cx="150" cy="250" r="3"/><circle cx="185" cy="270" r="4"/>
+            <circle cx="130" cy="210" r="3"/><circle cx="170" cy="180" r="4"/><circle cx="115" cy="150" r="3"/>
+            <circle cx="195" cy="130" r="3"/><circle cx="150" cy="115" r="4"/>
+          </g>
+          <path d="M60 80 H240 L228 300 Q227 320 207 320 H93 Q73 320 72 300 Z" fill="url(#glass)" stroke="#f3e6c8" stroke-opacity=".5" stroke-width="3"/>
+          <!-- espuma -->
+          <g fill="#fbf3dc">
+            <circle cx="78" cy="78" r="26"/><circle cx="112" cy="58" r="30"/><circle cx="152" cy="52" r="34"/>
+            <circle cx="192" cy="58" r="30"/><circle cx="224" cy="76" r="26"/>
+            <rect x="56" y="70" width="188" height="26" rx="12"/>
+          </g>
+          <g fill="#e8d6a8" fill-opacity=".7"><circle cx="130" cy="64" r="8"/><circle cx="178" cy="50" r="6"/><circle cx="96" cy="84" r="5"/></g>
+        </svg>
+        <svg class="hop hop--a"><use href="#hop"/></svg>
+        <svg class="hop hop--b"><use href="#hop"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NÓS -->
+  <section class="section section--paper" id="sobre">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Nossa história</p>
+        <h2>Sobre nós</h2>
+        <div class="rule" aria-hidden="true"><span></span><svg><use href="#hop"/></svg><span></span></div>
+      </header>
+
+      <div class="about">
+        <div class="about__text reveal">
+          <p class="dropcap">Tudo começou numa garagem, com um panelão, um caderno de receitas e a teimosia de quem acredita que cerveja boa leva tempo. Hoje seguimos o mesmo princípio: ingredientes honestos, processo artesanal e zero pressa.</p>
+          <p>Cada lote nasce de malte de cevada cuidadosamente tostado, trigo para dar corpo e leveza, e lúpulo aromático que entrega o amargor e o perfume de cada estilo. Fermentamos, maturamos e engarrafamos em pequenos lotes — para que cada garrafa tenha a mesma personalidade da primeira.</p>
+          <p>Queremos que você conheça o que bebe. Por isso nossas portas — e nossos tonéis — estão abertos: agende uma visita e prove a cerveja onde ela nasce.</p>
+        </div>
+
+        <ul class="pillars">
+          <li class="pillar reveal">
+            <svg class="pillar__icon" aria-hidden="true"><use href="#barley"/></svg>
+            <h3>Cevada</h3>
+            <p>A alma da cerveja. Maltes de base e especiais que dão cor, corpo e notas de pão, caramelo e café.</p>
+          </li>
+          <li class="pillar reveal">
+            <svg class="pillar__icon" aria-hidden="true"><use href="#wheat"/></svg>
+            <h3>Trigo</h3>
+            <p>Suavidade, espuma cremosa e aquele toque cítrico das nossas cervejas mais refrescantes.</p>
+          </li>
+          <li class="pillar reveal">
+            <svg class="pillar__icon pillar__icon--hop" aria-hidden="true"><use href="#hop"/></svg>
+            <h3>Lúpulo</h3>
+            <p>Amargor na medida e aromas florais, cítricos e resinosos. Selecionado e adicionado na hora certa.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="section section--wood" id="produtos">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Do tonel ao copo</p>
+        <h2>Produtos</h2>
+        <div class="rule" aria-hidden="true"><span></span><svg><use href="#wheat"/></svg><span></span></div>
+        <p class="section__sub">Pequenos lotes, edição limitada. Peça pelo botão e finalize com segurança.</p>
+      </header>
+      <div class="products" id="products" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- AGENDE -->
+  <section class="section section--paper" id="agende">
+    <div class="wrap schedule">
+      <div class="schedule__info reveal">
+        <p class="eyebrow">Venha nos visitar</p>
+        <h2>Agende</h2>
+        <div class="rule rule--left" aria-hidden="true"><span></span><svg><use href="#barley"/></svg><span></span></div>
+        <p>Reserve uma degustação guiada, uma visita à cervejaria ou um evento para o seu grupo. Escolha o dia e confirmamos pelo WhatsApp.</p>
+        <ul class="checklist">
+          <li>Degustação de 4 rótulos com harmonização</li>
+          <li>Visita guiada pela produção</li>
+          <li>Eventos e confraternizações privadas</li>
+        </ul>
+        <p class="small" data-hours></p>
+      </div>
+
+      <form class="card form reveal" id="schedule-form" novalidate>
+        <div class="field">
+          <label for="f-name">Seu nome</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Como podemos te chamar?">
+        </div>
+        <div class="field">
+          <label for="f-type">O que deseja agendar?</label>
+          <select id="f-type" name="type" required>
+            <option>Degustação</option>
+            <option>Visita à cervejaria</option>
+            <option>Evento / confraternização</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-date">Data</label>
+            <input id="f-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="f-time">Horário</label>
+            <select id="f-time" name="time" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-people">Nº de pessoas</label>
+          <input id="f-people" name="people" type="number" min="1" max="60" value="2" required>
+        </div>
+        <div class="field">
+          <label for="f-notes">Observações <span class="opt">(opcional)</span></label>
+          <textarea id="f-notes" name="notes" rows="3" placeholder="Alguma preferência ou restrição?"></textarea>
+        </div>
+        <p class="form__error" id="form-error" role="alert" hidden></p>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Agendar pelo WhatsApp
+          </button>
+          <button type="button" class="btn btn--ghost btn--dark" id="schedule-mail">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg> Enviar por e-mail
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Contato — rodapé -->
+<footer class="footer">
+  <div class="footer__grain" aria-hidden="true"></div>
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <svg class="brand__icon" aria-hidden="true"><use href="#hop"/></svg>
+      <div>
+        <strong data-brand>Malte &amp; Lúpulo</strong>
+        <p>Cerveja artesanal feita com cevada, trigo e lúpulo.</p>
+      </div>
+    </div>
+    <div class="footer__contact">
+      <h3>Fale com a gente</h3>
+      <ul class="contacts contacts--stack" data-contacts data-labels></ul>
+    </div>
+    <nav class="footer__nav" aria-label="Rodapé">
+      <a href="#sobre">Sobre nós</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#agende">Agende</a>
+      <a href="#top">Voltar ao topo ↑</a>
+    </nav>
+  </div>
+  <p class="footer__legal wrap">© <span id="year"></span> <span data-brand>Malte &amp; Lúpulo</span>. Aprecie com moderação. Venda proibida para menores de 18 anos.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
